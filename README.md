@@ -183,6 +183,44 @@ Minimum sizes assume higher-fidelity printing (1200 DPI or better) and the same 
 
 The next phase extends the scanner from structured code capture to assisted inspection and connected manufacturing records, with validation of recognition reliability and AI performance before deployment.
 
+### Device-centric QMS traceability — continued development
+
+The scanner provides the basis for a deployed centralized server designed to connect up to 12 scanning devices as an add-on to existing development, assembly, manufacturing and testing workflows. The next phase links device genealogy, component lots, assembly records, test operators, results and source documentation in a unified traceability view.
+
+```mermaid
+flowchart LR
+    subgraph C["Components"]
+        PCB["Sensor PCB · lot L7812"]
+        BAT["Battery · lot B4491"]
+        ENC["Enclosure · lot E9023"]
+        ADH["Interface layer · lot A1187"]
+    end
+    PCB --> D["Device 001"]
+    BAT --> D
+    ENC --> D
+    ADH --> D
+    A["Assembly record · work order / operator / timestamp"] --> D
+    D --> T1["Incoming inspection"]
+    D --> T2["Functional test"]
+    D --> T3["Signal quality / calibration"]
+    D --> T4["Final QC"]
+    T1 --> U1["Operator ID"] & R1["Inspection report"]
+    T2 --> U2["Operator ID"] & R2["Raw data / result file"]
+    T3 --> U3["Engineer ID"] & R3["Calibration data"]
+    T4 --> U4["Operator ID"] & R4["QC report"]
+    D --> Q["Central QMS / traceability hub"]
+    R1 & R2 & R3 & R4 --> Q
+    Q --> AI["AI-assisted contextual summarization"]
+    classDef device fill:#17638a,color:#fff,stroke:#17638a
+    classDef hub fill:#17638a,color:#fff,stroke:#17638a
+    class D device
+    class Q hub
+```
+
+*Illustrative Device 001 record relationships; identifiers are synthetic. The 12-scanner capacity is a design target, not a published concurrency validation result.*
+
+The objective is to reduce time spent retrieving test data and documentation, accelerate root-cause investigations, and allow engineers to focus on technical problems and engineering solutions. AI-assisted summaries are a continued development objective, with source records retained for review.
+
 ## Technical documentation
 
 | Documentation | Contents |
